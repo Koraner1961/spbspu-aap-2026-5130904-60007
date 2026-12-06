@@ -110,8 +110,7 @@ int main()
     delete[] input_str;
     delete[] result_str;
     return 0;
-  }
-  catch (const std::bad_alloc&) {
+  } catch (const std::bad_alloc&) {
     delete[] input_str;
     delete[] result_str;
     std::cerr << "Unable to allocate dynamic memory\n";

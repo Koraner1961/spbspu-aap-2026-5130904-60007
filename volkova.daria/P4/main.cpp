@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cctype>
 #include <new>
+
 namespace volkova {
 
   size_t getLength(const char* str) noexcept
@@ -84,7 +85,7 @@ namespace volkova {
 
 int main()
 {
-  const char* second = "g1h2k";
+  const char* const second = "g1h2k";
 
   char* input_str = nullptr;
   char* result_str = nullptr;

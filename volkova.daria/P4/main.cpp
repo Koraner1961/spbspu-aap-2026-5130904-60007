@@ -1,7 +1,6 @@
 #include <iostream>
 #include <cctype>
 #include <new>
-
 namespace volkova {
 
   size_t getLength(const char* str) noexcept

@@ -31,7 +31,8 @@ namespace volkova {
     }
 
     while (*src2 != '\0') {
-      if (std::isdigit(static_cast<unsigned char>(*src2))) {
+      const unsigned char ch = static_cast<unsigned char>(*src2);
+      if (std::isdigit(ch)) {
         *target = *src2;
         ++target;
       }

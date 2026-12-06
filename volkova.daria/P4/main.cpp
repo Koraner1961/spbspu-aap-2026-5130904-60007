@@ -1,5 +1,4 @@
 #include <iostream>
-#include <cctype>
 #include <new>
 
 namespace volkova {
@@ -31,8 +30,7 @@ namespace volkova {
     }
 
     while (*src2 != '\0') {
-      const unsigned char ch = static_cast<unsigned char>(*src2);
-      if (std::isdigit(ch)) {
+      if (*src2 >= '0' && *src2 <= '9') {
         *target = *src2;
         ++target;
       }

@@ -81,7 +81,7 @@ namespace volkova {
     return buffer;
   }
 
-} // namespace volkova
+}
 
 int main()
 {
@@ -92,6 +92,12 @@ int main()
 
   try {
     input_str = volkova::readLine(std::cin);
+
+    if (input_str[0] == '\0') {
+      delete[] input_str;
+      std::cerr << "Empty input\n";
+      return 1;
+    }
 
     const size_t len1 = volkova::getLength(input_str);
     const size_t len2 = volkova::getLength(second);

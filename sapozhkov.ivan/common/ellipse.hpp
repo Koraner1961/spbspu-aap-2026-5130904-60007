@@ -13,6 +13,7 @@ namespace sapozhkov
     void move(point_t p) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape* clone() const override;
   private:
     double rx_;
     double ry_;

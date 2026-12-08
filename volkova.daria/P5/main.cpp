@@ -9,7 +9,7 @@ namespace
   void printShapeInfo(const volkova::Shape* shape)
   {
     std::cout << "Area: " << shape->getArea() << "\n";
-    volkova::rectangle_t frame = shape->getFrameRect();
+    const volkova::rectangle_t frame = shape->getFrameRect();
     std::cout << "Frame: width = " << frame.width << ", height = " << frame.height << ", center = (" << frame.pos.x
               << ", " << frame.pos.y << ")\n";
   }
@@ -18,14 +18,14 @@ namespace
   {
     for (size_t i = 0; i < count; ++i)
     {
-      volkova::rectangle_t frame = shapes[i]->getFrameRect();
-      volkova::point_t center = frame.pos;
+      const volkova::rectangle_t frame = shapes[i]->getFrameRect();
+      const volkova::point_t center = frame.pos;
 
       shapes[i]->move(point);
       shapes[i]->scale(coefficient);
 
-      double dx = (center.x - point.x) * coefficient;
-      double dy = (center.y - point.y) * coefficient;
+      const double dx = (center.x - point.x) * coefficient;
+      const double dy = (center.y - point.y) * coefficient;
       shapes[i]->move(dx, dy);
     }
   }
@@ -35,29 +35,41 @@ int main()
 {
   try
   {
-    volkova::Rectangle rect({0.0, 0.0}, 4.0, 2.0);
-    volkova::Ring ring({5.0, 5.0}, 3.0, 1.5);
-    volkova::Ellipse ellipse({-3.0, 2.0}, 2.0, 1.0);
+    const double rect_width = 4.0;
+    const double rect_height = 2.0;
+    volkova::Rectangle rect({0.0, 0.0}, rect_width, rect_height);
+
+    const double ring_center_x = 5.0;
+    const double ring_center_y = 5.0;
+    const double outer_r = 3.0;
+    const double inner_r = 1.5;
+    volkova::Ring ring({ring_center_x, ring_center_y}, outer_r, inner_r);
+
+    const double ell_center_x = -3.0;
+    const double ell_center_y = 2.0;
+    const double ell_radius_x = 2.0;
+    const double ell_radius_y = 1.0;
+    volkova::Ellipse ellipse({ell_center_x, ell_center_y}, ell_radius_x, ell_radius_y);
 
     volkova::Shape* shapes[] = {&rect, &ring, &ellipse};
     const size_t count = 3;
 
     std::cout << "=== Before scaling ===\n";
-    double totalArea = 0.0;
+    double total_area = 0.0;
     for (size_t i = 0; i < count; ++i)
     {
       std::cout << "Shape " << i + 1 << ":\n";
       printShapeInfo(shapes[i]);
-      totalArea += shapes[i]->getArea();
+      total_area += shapes[i]->getArea();
     }
-    std::cout << "Total area: " << totalArea << "\n\n";
+    std::cout << "Total area: " << total_area << "\n\n";
 
-    double scaleX = 0.0;
-    double scaleY = 0.0;
+    double scale_x = 0.0;
+    double scale_y = 0.0;
     double coefficient = 0.0;
 
     std::cout << "Enter scale point (x y) and coefficient: ";
-    if (!(std::cin >> scaleX >> scaleY >> coefficient))
+    if (!(std::cin >> scale_x >> scale_y >> coefficient))
     {
       std::cerr << "Invalid input\n";
       return 1;
@@ -69,18 +81,18 @@ int main()
       return 1;
     }
 
-    volkova::point_t scalePoint = {scaleX, scaleY};
-    scaleShapes(shapes, count, scalePoint, coefficient);
+    const volkova::point_t scale_point = {scale_x, scale_y};
+    scaleShapes(shapes, count, scale_point, coefficient);
 
     std::cout << "\n=== After scaling ===\n";
-    totalArea = 0.0;
+    total_area = 0.0;
     for (size_t i = 0; i < count; ++i)
     {
       std::cout << "Shape " << i + 1 << ":\n";
       printShapeInfo(shapes[i]);
-      totalArea += shapes[i]->getArea();
+      total_area += shapes[i]->getArea();
     }
-    std::cout << "Total area: " << totalArea << "\n";
+    std::cout << "Total area: " << total_area << "\n";
 
     return 0;
   }
